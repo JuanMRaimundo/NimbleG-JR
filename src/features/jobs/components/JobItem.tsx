@@ -7,16 +7,22 @@ interface JobItemProps {
 	job: Jobs;
 	candidateId?: string;
 	uuid?: string;
+	applicationId?: string;
 }
 
-export const JobItem = ({ job, candidateId, uuid }: JobItemProps) => {
+export const JobItem = ({
+	job,
+	candidateId,
+	uuid,
+	applicationId,
+}: JobItemProps) => {
 	const [repoUrl, setRepoUrl] = useState("");
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [isSuccess, setIsSuccess] = useState(false);
 	const { showError } = useError();
 	const postulationSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		if (!candidateId || !uuid) {
+		if (!candidateId || !uuid || !applicationId) {
 			showError(
 				"Por favor, buscá tus datos de candidato en la sección de la izquierda.",
 			);
@@ -25,10 +31,11 @@ export const JobItem = ({ job, candidateId, uuid }: JobItemProps) => {
 		setIsSubmitting(true);
 		try {
 			await postPostulation({
-				uuid: uuid,
+				uuid,
 				jobId: job.id,
-				candidateId: candidateId,
-				repoUrl: repoUrl,
+				candidateId,
+				repoUrl,
+				applicationId,
 			});
 			setIsSuccess(true);
 		} catch (error) {

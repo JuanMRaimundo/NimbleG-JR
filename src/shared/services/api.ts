@@ -17,6 +17,8 @@ export const apiFetch = async <ReturnType>(
 			},
 		});
 		if (!response.ok) {
+			const errorDetails = await response.text();
+			console.error("Error:", errorDetails);
 			throw new Error(`Error HTTP: ${response.status}`);
 		}
 

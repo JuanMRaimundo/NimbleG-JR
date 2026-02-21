@@ -8,4 +8,5 @@ export interface BodyPostulation {
 	jobId: string;
 	candidateId: string;
 	repoUrl: string;
+	applicationId: string;
 }

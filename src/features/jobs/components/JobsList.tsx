@@ -50,6 +50,7 @@ export const JobList = ({ candidate }: JobListProps) => {
 						job={job}
 						candidateId={candidate?.candidateId}
 						uuid={candidate?.uuid}
+						applicationId={candidate?.applicationId}
 					/>
 				))}
 			</div>
